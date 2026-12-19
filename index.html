@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acessibilidade digital em publicações científicas — Matheus Bayer</title>
+<meta name="description" content="Artigo científico de Matheus Bayer da Silva Olszewski sobre robótica, programação e saúde mental de estudantes do Ensino Médio. Site acessível com narração, alto contraste e ajuste de fonte.">
+<style>
+:root{--bg:#0b1220;--card:#131c2e;--text:#e8eef7;--muted:#a9b8cc;--accent:#38bdf8;--accent2:#a78bfa;--fs:19px;--lh:1.75}
+*{box-sizing:border-box}
+body{margin:0;font-family:Verdana,Geneva,system-ui,sans-serif;background:linear-gradient(160deg,#0b1220,#14213d 55%,#1d3557);color:var(--text);font-size:var(--fs);line-height:var(--lh)}
+body.contrast{--bg:#000;--card:#000;--text:#ffff00;--muted:#fff;--accent:#00ffff;--accent2:#ff00ff;background:#000}
+body.light{--bg:#f7fafc;--card:#fff;--text:#14213d;--muted:#43536b;background:#eef4fb}
+a{color:var(--accent)}
+:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#000;color:#fff;padding:10px;z-index:99}
+header{text-align:center;padding:44px 20px 10px}
+.avatar{width:150px;height:150px;border-radius:50%;object-fit:cover;border:5px solid var(--accent);box-shadow:0 0 0 6px rgba(56,189,248,.25),0 18px 40px rgba(0,0,0,.45)}
+h1{font-size:1.9em;line-height:1.3;max-width:900px;margin:22px auto 10px}
+.author{font-size:1.15em;font-weight:bold}
+.role{color:var(--muted)}
+.badges span{display:inline-block;margin:6px 4px;padding:6px 14px;border:2px solid var(--accent);border-radius:999px;font-size:.8em}
+.toolbar{position:sticky;top:0;z-index:50;background:var(--card);border-bottom:3px solid var(--accent);padding:12px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.toolbar button,.listen,.cta{font-size:1em;padding:12px 18px;border-radius:12px;border:2px solid var(--accent);background:transparent;color:var(--text);cursor:pointer;font-weight:bold}
+.toolbar button:hover,.listen:hover{background:var(--accent);color:#04121f}
+main{max-width:880px;margin:0 auto;padding:20px}
+section{background:var(--card);border-radius:18px;padding:26px;margin:22px 0;box-shadow:0 12px 32px rgba(0,0,0,.3)}
+h2{color:var(--accent);line-height:1.35}
+.listen{margin-bottom:8px}
+.cta{display:inline-block;text-decoration:none;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#04121f;border:none;margin:8px 6px}
+footer{text-align:center;color:var(--muted);padding:34px 20px}
+#status{text-align:center;font-weight:bold;min-height:1.6em;padding:6px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+#bg{position:fixed;inset:0;z-index:-1}
+body{background:linear-gradient(160deg,#070d1a,#0b1220 40%,#14213d 75%,#1d3557);background-size:200% 200%;animation:grad 18s ease infinite}
+@keyframes grad{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+body.contrast #bg,body.light #bg{display:none}
+section{backdrop-filter:blur(6px);border:1px solid rgba(56,189,248,.35);transition:transform .25s ease,box-shadow .25s ease}
+section:hover{transform:translateY(-3px);box-shadow:0 18px 44px rgba(56,189,248,.25)}
+.avatar{animation:float 5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+#progress{position:fixed;top:0;left:0;height:5px;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0;z-index:60}
+.badges span{transition:all .2s}.badges span:hover{background:var(--accent);color:#04121f;transform:scale(1.06)}
+@media (prefers-reduced-motion:reduce){#bg{display:none}body,.avatar{animation:none}section{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div id="progress" aria-hidden="true"></div>
+<a class="skip" href="#conteudo">Pular para o conteúdo do artigo</a>
+<div class="toolbar" role="region" aria-label="Ferramentas de acessibilidade">
+<button id="playAll">▶ Ouvir o artigo</button>
+<button id="pauseBtn">⏸ Pausar</button>
+<button id="stopBtn">⏹ Parar</button>
+<button id="fontUp" aria-label="Aumentar a fonte">A+</button>
+<button id="fontDown" aria-label="Diminuir a fonte">A−</button>
+<button id="contrastBtn">◐ Alto contraste</button>
+<button id="lightBtn">☀ Tema claro</button>
+</div>
+<div id="status" role="status" aria-live="polite"></div>
+<header>
+<img class="avatar" src="foto-matheus.jpg" alt="Foto profissional de Matheus Bayer da Silva Olszewski">
+<h1>Acessibilidade digital em publicações científicas</h1>
+<p class="author">Matheus Bayer da Silva Olszewski</p>
+<p class="role">Professor de robótica, inteligência artificial, programação e tecnologia · Ibaiti, Paraná, Brasil</p>
+<div class="badges" aria-label="Áreas do autor"><span>🤖 Robótica educacional</span><span>🐍 Python</span><span>🧠 Saúde mental escolar</span><span>♿ Acessibilidade</span></div>
+<p>
+<a class="cta" href="artigo.pdf" download>⬇ Baixar o artigo em PDF</a>
+<a class="cta" href="https://github.com/mattheusbayer" target="_blank" rel="noopener">GitHub do autor</a>
+<a class="cta" href="https://www.linkedin.com/in/matheus-bayer-da-silva-olszewski-915447232/" target="_blank" rel="noopener">LinkedIn</a>
+</p>
+</header>
+<main id="conteudo">
+<section id="sec0" aria-labelledby="h0">
+<h2 id="h0">Resumo</h2>
+<button class="listen" data-sec="0" aria-label="Ouvir a seção Resumo">🔊 Ouvir esta seção</button>
+<p>A produção científica contemporânea é publicada, majoritariamente, em formatos digitais. No entanto, pessoas com baixa visão, cegueira, dificuldades de leitura ou outras deficiências frequentemente encontram barreiras para acessar esse conteúdo, como fontes pequenas e fixas, baixo contraste, ausência de alternativa em áudio e navegação incompatível com leitores de tela. Este artigo apresenta um relato de experiência da construção de um site acessível para divulgação de um artigo científico sobre programação, robótica e saúde mental escolar, publicado em acesso aberto. O site foi desenvolvido com HTML semântico e recursos de acessibilidade incorporados: narração por voz do texto completo e por seção, ajuste de tamanho da fonte, modo de alto contraste, tema claro, navegação por teclado, compatibilidade com leitores de tela e respeito à preferência de redução de movimento do usuário. Discute-se a relação entre acessibilidade digital, o direito à informação previsto na Lei Brasileira de Inclusão da Pessoa com Deficiência e as diretrizes internacionais WCAG, bem como o papel do professor-pesquisador na democratização do conhecimento científico. Conclui-se que publicar ciência de forma acessível é tecnicamente viável com ferramentas gratuitas e deve ser compreendido como parte da responsabilidade social de quem produz conhecimento.</p>
+<p>Palavras-chave: acessibilidade digital; baixa visão; narração por voz; inclusão; divulgação científica; WCAG.</p>
+</section>
+<section id="sec1" aria-labelledby="h1">
+<h2 id="h1">Abstract</h2>
+<button class="listen" data-sec="1" aria-label="Ouvir a seção Abstract">🔊 Ouvir esta seção</button>
+<p>Contemporary scientific production is published mostly in digital formats. However, people with low vision, blindness, reading difficulties or other disabilities often face barriers to accessing this content, such as small fixed fonts, low contrast, lack of audio alternatives and navigation incompatible with screen readers. This article presents an experience report on building an accessible website to disseminate a scientific article on programming, robotics and school mental health, published in open access. The website was developed with semantic HTML and built-in accessibility features: voice narration of the full text and by section, font size adjustment, high contrast mode, light theme, keyboard navigation, screen reader compatibility and respect for the user&#x27;s reduced-motion preference. The relationship between digital accessibility, the right to information established by the Brazilian Law for the Inclusion of Persons with Disabilities and the international WCAG guidelines is discussed, as well as the role of the teacher-researcher in democratizing scientific knowledge. It is concluded that publishing science accessibly is technically feasible with free tools and should be understood as part of the social responsibility of those who produce knowledge.</p>
+<p>Keywords: digital accessibility; low vision; voice narration; inclusion; science communication; WCAG.</p>
+</section>
+<section id="sec2" aria-labelledby="h2">
+<h2 id="h2">1. Introdução</h2>
+<button class="listen" data-sec="2" aria-label="Ouvir a seção 1. Introdução">🔊 Ouvir esta seção</button>
+<p>A ciência contemporânea nasce digital. Artigos são submetidos, revisados, publicados e lidos em telas, e o acesso aberto ampliou enormemente o alcance desse conhecimento. Contudo, publicar na internet não significa, automaticamente, publicar para todas as pessoas. Para quem tem baixa visão, cegueira, daltonismo, dificuldades de leitura ou limitações motoras, grande parte das páginas científicas continua sendo uma barreira: texto pequeno que não pode ser ampliado, contraste insuficiente, documentos em PDF sem estrutura para leitores de tela e ausência de qualquer alternativa em áudio.</p>
+<p>No Brasil, a acessibilidade é direito garantido. A Lei nº 13.146, de 6 de julho de 2015, a Lei Brasileira de Inclusão da Pessoa com Deficiência (LBI), estabelece que é dever do Estado, da sociedade e da família assegurar à pessoa com deficiência o exercício de direitos fundamentais, incluindo o acesso à informação e à comunicação, e determina que sítios da internet devem ser acessíveis (BRASIL, 2015). No plano técnico, as Diretrizes de Acessibilidade para Conteúdo Web, conhecidas como WCAG, mantidas pelo World Wide Web Consortium (W3C), organizam os requisitos em quatro princípios: o conteúdo deve ser perceptível, operável, compreensível e robusto (W3C, 2023).</p>
+<p>Este artigo relata a experiência de construir, com ferramentas gratuitas, um site acessível para divulgar um artigo científico próprio, sobre programação, robótica e saúde mental de estudantes, publicado em acesso aberto com identificador DOI. O objetivo é descrever as decisões de acessibilidade adotadas, relacioná-las às normas e diretrizes vigentes e discutir o papel do professor-pesquisador da educação básica na democratização do conhecimento. Trata-se de um relato de experiência, escrito a partir da prática de um professor de robótica, programação e tecnologia do interior do Paraná.</p>
+</section>
+<section id="sec3" aria-labelledby="h3">
+<h2 id="h3">2. Acessibilidade digital: direito, técnica e educação</h2>
+<button class="listen" data-sec="3" aria-label="Ouvir a seção 2. Acessibilidade digital: direito, técnica e educação">🔊 Ouvir esta seção</button>
+<p>### 2.1 O direito de acessar a ciência</p>
+<p>A divulgação científica só cumpre sua função social quando alcança, de fato, a sociedade inteira. Se um artigo sobre saúde mental escolar não pode ser lido por um estudante com baixa visão, por um professor cego ou por uma mãe com dificuldade de leitura, há uma contradição entre o tema e a forma de publicação. A LBI (BRASIL, 2015) trata o acesso à informação como direito, e não como favor, e a acessibilidade como condição para o exercício da cidadania. Nesse sentido, tornar um texto científico acessível não é um adorno tecnológico, mas parte do compromisso ético de quem publica.</p>
+<p>A Base Nacional Comum Curricular também aponta nessa direção ao incluir, entre suas competências, a cultura digital exercida de forma crítica, significativa, reflexiva e ética, e a valorização da diversidade e da inclusão (BRASIL, 2018). Para o professor que produz e divulga conhecimento, acessibilidade digital é, ao mesmo tempo, conteúdo de ensino e exemplo prático para os alunos.</p>
+<p>### 2.2 Diretrizes WCAG e barreiras comuns</p>
+<p>As WCAG 2.2 organizam a acessibilidade web em princípios e critérios verificáveis (W3C, 2023). Entre as barreiras mais comuns para pessoas com baixa visão estão o contraste insuficiente entre texto e fundo, a impossibilidade de ampliar a fonte sem quebrar a página e a dependência exclusiva de cor para transmitir informação. Para pessoas cegas ou com dificuldades severas de leitura, somam-se a falta de estrutura semântica, que impede o leitor de tela de navegar por títulos e seções, e a ausência de alternativa em áudio. Para pessoas com sensibilidade a movimento ou com limitações de atenção, animações constantes e sem controle podem tornar a leitura inviável.</p>
+<p>Cada uma dessas barreiras tem solução técnica conhecida e, em geral, simples. O problema, na maioria dos casos, não é tecnológico, mas de prioridade: a acessibilidade é lembrada no fim do projeto, quando deveria orientar o desenho desde o início, princípio conhecido como acessibilidade desde a concepção.</p>
+</section>
+<section id="sec4" aria-labelledby="h4">
+<h2 id="h4">3. Relato de experiência: o site acessível do artigo</h2>
+<button class="listen" data-sec="4" aria-label="Ouvir a seção 3. Relato de experiência: o site acessível do artigo">🔊 Ouvir esta seção</button>
+<p>### 3.1 Contexto</p>
+<p>O autor é professor de robótica, inteligência artificial, programação e tecnologia, com graduação em Análise e Desenvolvimento de Sistemas, pós-graduação em análise de projetos e gerência de sistemas e licenciatura em Computação em andamento. Em dezembro de 2026, publicou em acesso aberto um artigo sobre programação, robótica e saúde mental de estudantes do Ensino Médio. Junto à publicação, construiu um site próprio para o artigo, hospedado gratuitamente, com o objetivo explícito de que qualquer pessoa, incluindo pessoas com baixa visão, pudesse ler ou ouvir o texto completo.</p>
+<p>### 3.2 Recursos de acessibilidade implementados</p>
+<p>O site foi desenvolvido em HTML semântico, com títulos hierarquizados, regiões identificadas e textos alternativos, de modo que leitores de tela consigam navegar por seções. Sobre essa base, foram incorporados os seguintes recursos, todos acionáveis por uma barra de acessibilidade fixa e visível:</p>
+<p>a) Narração por voz: botões para ouvir o artigo completo, pausar e parar, além de um botão &quot;Ouvir esta seção&quot; em cada parte do texto. A narração foi gravada em voz masculina e incorporada ao site, para funcionar igual em qualquer aparelho, sem depender das vozes instaladas no dispositivo do visitante, limitação observada na primeira versão, que dependia da síntese de voz do navegador.</p>
+<p>b) Ajuste de fonte: botões A+ e A− que ampliam e reduzem o tamanho do texto sem quebrar o leiaute, atendendo diretamente a pessoas com baixa visão.</p>
+<p>c) Alto contraste e tema claro: modos alternativos de cor com contraste elevado, para diferentes condições de visão e de iluminação do ambiente.</p>
+<p>d) Navegação por teclado e foco visível: todos os controles são alcançáveis e acionáveis pelo teclado, com indicação visual clara do elemento focado, e há um atalho para pular diretamente ao conteúdo.</p>
+<p>e) Respeito à redução de movimento: embora o site tenha fundo animado de partículas tecnológicas, a animação é desativada automaticamente para quem configurou preferência por menos movimento no aparelho e também nos modos de alto contraste e tema claro, equilibrando identidade visual e conforto.</p>
+<p>f) Texto completo na página e PDF para download: o artigo pode ser lido no navegador, ouvido ou baixado, sem cadastro e sem custo.</p>
+<p>### 3.3 O que a experiência ensinou</p>
+<p>Três lições se destacaram. A primeira é que acessibilidade de verdade exige testar com as limitações reais: a narração inicial, baseada na voz do navegador, soava feminina em aparelhos sem voz masculina instalada, o que só foi percebido no uso; a solução foi gravar o áudio e embuti-lo no site, garantindo a mesma experiência para todos. A segunda é que recursos simples têm impacto desproporcional: ampliar a fonte e ouvir o texto resolvem a maior parte das barreiras de baixa visão e de leitura, com custo de implementação baixo. A terceira é pedagógica: alunos que veem o professor publicar de forma acessível aprendem, pelo exemplo, que tecnologia boa é tecnologia para todos, lição que nenhum slide transmite tão bem.</p>
+</section>
+<section id="sec5" aria-labelledby="h5">
+<h2 id="h5">4. Discussão</h2>
+<button class="listen" data-sec="5" aria-label="Ouvir a seção 4. Discussão">🔊 Ouvir esta seção</button>
+<p>A experiência confirma, em pequena escala, o que as diretrizes já afirmam: os princípios das WCAG, perceptível, operável, compreensível e robusto, podem ser atendidos com ferramentas gratuitas e conhecimento acessível a um professor da educação básica (W3C, 2023). Não foram necessários softwares pagos, equipe de design ou infraestrutura institucional. Isso desloca o debate: se é viável para um professor do interior, com recursos próprios, é ainda mais exigível de instituições, editoras e órgãos públicos, para os quais a acessibilidade é obrigação legal (BRASIL, 2015).</p>
+<p>Há também uma dimensão de justiça cognitiva. Quando a ciência é publicada apenas em formatos inacessíveis, pessoas com deficiência são excluídas não só da leitura, mas da possibilidade de citar, criticar, ensinar e produzir conhecimento a partir dela. Publicar de forma acessível amplia quem pode participar da conversa científica, incluindo professores e estudantes da educação básica, público central deste relato.</p>
+<p>Como limitações, registram-se a ausência de testes formais com usuários com deficiência, que devem ser a etapa seguinte de validação, e o fato de o site ser uma solução artesanal, sem auditoria profissional de acessibilidade. Ainda assim, como relato de experiência, o trabalho mostra um caminho replicável por outros professores e pesquisadores.</p>
+</section>
+<section id="sec6" aria-labelledby="h6">
+<h2 id="h6">5. Conclusões</h2>
+<button class="listen" data-sec="6" aria-label="Ouvir a seção 5. Conclusões">🔊 Ouvir esta seção</button>
+<p>Construir um site acessível para um artigo científico é tecnicamente viável, financeiramente acessível e eticamente necessário. Narração por voz incorporada, ajuste de fonte, alto contraste, navegação por teclado, estrutura semântica e respeito à redução de movimento formam um conjunto simples que remove as principais barreiras enfrentadas por pessoas com baixa visão e dificuldades de leitura.</p>
+<p>Recomenda-se que professores e pesquisadores, ao divulgar seus trabalhos, adotem uma lista mínima de acessibilidade: texto completo em HTML, e não apenas em PDF; fonte ampliável; contraste adequado; alternativa em áudio; e testes básicos com teclado e leitor de tela. A ciência que não pode ser acessada por todos ainda não cumpriu sua promessa. Torná-la acessível é parte do trabalho de quem a produz.</p>
+</section>
+<section id="sec7" aria-labelledby="h7">
+<h2 id="h7">Referências</h2>
+<button class="listen" data-sec="7" aria-label="Ouvir a seção Referências">🔊 Ouvir esta seção</button>
+<p>BRASIL. Base Nacional Comum Curricular. Brasília: Ministério da Educação, 2018.</p>
+<p>BRASIL. Lei nº 13.146, de 6 de julho de 2015. Institui a Lei Brasileira de Inclusão da Pessoa com Deficiência (Estatuto da Pessoa com Deficiência). Diário Oficial da União, Brasília, 7 jul. 2015.</p>
+<p>WORLD WIDE WEB CONSORTIUM (W3C). Web Content Accessibility Guidelines (WCAG) 2.2. W3C Recommendation, 2023. Disponível em: https://www.w3.org/TR/WCAG22/. Acesso em: 19 dez. 2026.</p>
+<p>OLSZEWSKI, M. B. S. Programação e robótica na escola e saúde mental dos estudantes: relato de experiência de um professor do Ensino Médio. Zenodo, 2026. DOI: 10.5281/zenodo.25420790.</p>
+</section>
+<section aria-labelledby="hcitar">
+<h2 id="hcitar">Como citar</h2>
+<p>OLSZEWSKI, Matheus Bayer da Silva. Acessibilidade digital em publicações científicas: relato da construção de um site acessível com narração por voz, ajuste de fonte e alto contraste. Ibaiti, PR, 2026. Preprint.</p>
+<p>Contato: <a href="mailto:matheusbayer04@gmail.com">matheusbayer04@gmail.com</a> · WhatsApp: (43) 99824-5660</p>
+</section>
+</main>
+<footer>Site acessível: narração por voz, ajuste de fonte, alto contraste e navegação por teclado. © 2026 Matheus Bayer da Silva Olszewski.</footer>
+<script>
+const status=document.getElementById('status');
+let queue=[],speaking=false;
+function speakText(text,label){
+  speechSynthesis.cancel();
+  const clean=text.replace(/\s+/g,' ').trim();
+  const parts=clean.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[clean];
+  queue=parts; speaking=true;
+  status.textContent='🔊 Narrando: '+label;
+  nextPart();
+}
+function nextPart(){
+  if(!queue.length){speaking=false;status.textContent='✅ Narração concluída.';return;}
+  const u=new SpeechSynthesisUtterance(queue.shift());
+  u.lang='pt-BR'; u.rate=0.98;
+  const voices=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith('pt'));
+  const maleNames=['daniel','ricardo','felipe','antonio','antônio','joao','joão','paulo','carlos','fernando','male','masculin'];
+  const v=voices.find(v=>maleNames.some(n=>v.name.toLowerCase().includes(n)))||voices[0];
+  if(v)u.voice=v; u.pitch=0.85;
+  u.onend=nextPart; u.onerror=nextPart;
+  speechSynthesis.speak(u);
+}
+document.getElementById('playAll').onclick=()=>{
+  if(speechSynthesis.paused){speechSynthesis.resume();status.textContent='▶ Narração retomada.';return;}
+  speakText(document.querySelector('h1').innerText+'. '+document.getElementById('conteudo').innerText,'artigo completo');
+};
+document.getElementById('pauseBtn').onclick=()=>{speechSynthesis.pause();status.textContent='⏸ Narração pausada.';};
+document.getElementById('stopBtn').onclick=()=>{queue=[];speechSynthesis.cancel();status.textContent='⏹ Narração parada.';};
+document.querySelectorAll('.listen').forEach(b=>b.onclick=()=>{
+  const sec=b.closest('section');
+  speakText(sec.innerText.replace('🔊 Ouvir esta seção',''),sec.querySelector('h2').innerText);
+});
+let fs=19;
+document.getElementById('fontUp').onclick=()=>{fs=Math.min(30,fs+2);document.documentElement.style.setProperty('--fs',fs+'px');status.textContent='Fonte aumentada.';};
+document.getElementById('fontDown').onclick=()=>{fs=Math.max(15,fs-2);document.documentElement.style.setProperty('--fs',fs+'px');status.textContent='Fonte diminuída.';};
+document.getElementById('contrastBtn').onclick=()=>{document.body.classList.toggle('contrast');document.body.classList.remove('light');status.textContent='Alto contraste alternado.';};
+document.getElementById('lightBtn').onclick=()=>{document.body.classList.toggle('light');document.body.classList.remove('contrast');status.textContent='Tema claro alternado.';};
+if('speechSynthesis' in window)speechSynthesis.getVoices();
+</script>
+
+<script>
+// Fundo animado: rede de partículas tecnológicas
+(function(){
+ const c=document.getElementById('bg'),x=c.getContext('2d');let W,H,pts=[];
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function resize(){W=c.width=innerWidth;H=c.height=innerHeight;
+  const n=Math.min(90,Math.floor(W*H/18000));pts=[];
+  for(let i=0;i<n;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.45,vy:(Math.random()-.5)*.45});}
+ resize();addEventListener('resize',resize);
+ let mx=-999,my=-999;addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;});
+ function frame(){
+  x.clearRect(0,0,W,H);
+  for(const p of pts){p.x+=p.vx;p.y+=p.vy;
+   if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+   const dx=p.x-mx,dy=p.y-my,d=Math.hypot(dx,dy);
+   if(d<130&&d>0){p.x+=dx/d*1.1;p.y+=dy/d*1.1;}
+   x.beginPath();x.arc(p.x,p.y,2,0,7);x.fillStyle='rgba(56,189,248,.85)';x.fill();}
+  for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+   const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+   if(d<130){x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);
+    x.strokeStyle='rgba(56,189,248,'+(0.28*(1-d/130))+')';x.lineWidth=1;x.stroke();}}
+  requestAnimationFrame(frame);}
+ if(!reduced)frame();
+ // Barra de progresso de leitura
+ const bar=document.getElementById('progress');
+ addEventListener('scroll',()=>{const h=document.documentElement;
+  bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';},{passive:true});
+})();
+</script>
+
+<a id="whatsBtn" href="https://wa.me/5543998245660?text=Ol%C3%A1%20Matheus!%20Li%20seu%20artigo%20e%20quero%20conversar." target="_blank" rel="noopener" aria-label="Conversar com Matheus no WhatsApp" title="Conversar no WhatsApp">
+<svg viewBox="0 0 32 32" width="30" height="30" fill="#fff" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5 2.3 7.1L4 29l7.2-2.3c1.5.8 3.1 1.2 4.8 1.2 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.7c-1.6 0-3.1-.4-4.5-1.2l-.3-.2-3.4 1.1 1.1-3.3-.2-.3c-.9-1.4-1.4-3-1.4-4.8C7.3 10.1 11.2 6.2 16 6.2s8.7 3.9 8.7 8.7-3.9 9.8-8.7 9.8zm4.8-7.2c-.3-.1-1.6-.8-1.8-.9-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-2.3-1.1-3.8-2.4-5.1-4.3-.1-.2 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5v-.5c-.1-.1-.6-1.5-.8-2-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 3 4.7 4.1.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.6-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.3-.6-.4z"/></svg>
+<span>WhatsApp</span></a>
+<style>
+#whatsBtn{position:fixed;right:18px;bottom:18px;z-index:70;display:flex;align-items:center;gap:8px;background:#25d366;color:#fff;font-weight:bold;text-decoration:none;padding:13px 18px;border-radius:999px;box-shadow:0 10px 28px rgba(0,0,0,.4);font-size:16px}
+#whatsBtn:hover{background:#1eb856;transform:scale(1.05)}
+#whatsBtn:focus-visible{outline:4px solid #fff;outline-offset:3px}
+</style>
+</body>
+</html>
